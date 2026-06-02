@@ -29,3 +29,10 @@ coverage/
 
 # Sentry
 .sentryclirc
+
+# OMC session state
+.omc/
+prd.json
+progress.txt
+PARITY_REPORT.md
+parity-report.html

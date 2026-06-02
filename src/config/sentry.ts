@@ -1,7 +1,7 @@
 import { Application } from 'express';
 import * as Sentry from '@sentry/node';
 
-export function setupSentry(app: Application): void {
+export function initSentry(): void {
   const dsn = process.env.SENTRY_DSN;
 
   if (!dsn) {
@@ -13,15 +13,18 @@ export function setupSentry(app: Application): void {
     dsn,
     environment: process.env.NODE_ENV || 'development',
     tracesSampleRate: 1.0,
+    sendDefaultPii: true,
   });
 
-  // Sentry request handler must be first middleware
+  console.log('Sentry initialized');
+}
+
+export function sentryRequestHandler(app: Application): void {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   app.use(Sentry.Handlers.requestHandler() as any);
+}
 
-  // Sentry error handler must be before other error handlers
+export function sentryErrorHandler(app: Application): void {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   app.use(Sentry.Handlers.errorHandler() as any);
-
-  console.log('Sentry initialized');
 }
